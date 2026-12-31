@@ -1,0 +1,9 @@
+class Solution {
+    func rob(_ nums: [Int]) -> Int {
+        var prev2 = 0, prev1 = 0
+        for n in nums {
+            (prev2, prev1) = (prev1, max(prev1, prev2 + n))
+        }
+        return prev1
+    }
+}
